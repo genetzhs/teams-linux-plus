@@ -1,0 +1,33 @@
+# OSV-Scanner suppressions for rust/Cargo.lock.
+# Everything here comes through Tauri 2 (gtk-rs 0.18, zbus 5). The fixes need
+# Tauri 3 (alpha only today), so revisit when Tauri 3 is stable.
+
+[[IgnoredVulns]]
+id = "GHSA-wrw7-89jp-8q8g"
+ignoreUntil = 2027-03-21
+reason = "glib 0.18.5 unsound VariantStrIter iterator impls (alias RUSTSEC-2024-0429); via gtk 0.18 (Tauri 2). Fixed in glib 0.20 = Tauri 3. Our code does not use VariantStrIter."
+
+[[IgnoredVulns]]
+id = "RUSTSEC-2024-0370"
+ignoreUntil = 2027-03-21
+reason = "proc-macro-error 1.0.4 unmaintained (informational); build-time proc-macro via glib-macros 0.18 (Tauri 2)."
+
+[[IgnoredVulns]]
+id = "RUSTSEC-2026-0543"
+ignoreUntil = 2027-03-21
+reason = "chrono unmaintained (informational); transitive via serde_with, no maintained drop-in yet."
+
+[[IgnoredVulns]]
+id = "RUSTSEC-2026-0370"
+ignoreUntil = 2027-03-21
+reason = "zvariant 5 unmaintained (informational, merged into zbus 6); via zbus 5 <- notify-rust / tauri-plugin-notification / tauri-plugin-opener 2.x."
+
+[[IgnoredVulns]]
+id = "RUSTSEC-2026-0371"
+ignoreUntil = 2027-03-21
+reason = "zbus_names 4 unmaintained (informational, merged into zbus 6); via zbus 5 (Tauri 2 plugins)."
+
+[[IgnoredVulns]]
+id = "RUSTSEC-2026-0372"
+ignoreUntil = 2027-03-21
+reason = "zvariant_derive 5 unmaintained (informational, merged into zbus 6); via zbus 5 (Tauri 2 plugins)."

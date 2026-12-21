@@ -73,7 +73,9 @@
     "xml2js": "^0.6.2"
   },
   "overrides": {
-    "follow-redirects": "^1.16.1"
+    "follow-redirects": "^1.16.2",
+    "minimatch@>=9.0.0": "^11.0.8",
+    "semver@~7.7.0": "^7.8.6"
   },
   "build": {
     "appId": "teams-for-linux",
