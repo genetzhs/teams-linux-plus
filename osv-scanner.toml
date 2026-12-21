@@ -1,0 +1,8 @@
+# OSV-Scanner suppressions for the root lockfile.
+# Same policy as docs-site/osv-scanner.toml: only advisories with no fix we can
+# take without breaking the build, always with an expiry so they get re-judged.
+
+[[IgnoredVulns]]
+id = "GHSA-c6wh-w8c3-cv3g"
+ignoreUntil = 2027-03-21
+reason = "glob 7.2.3 (dev): pinned by rimraf@2.6 <- temp <- electron-winstaller (Windows Squirrel build only). glob 14 drops the callback API rimraf 2.6 needs. rimraf never passes an ignore pattern, so the advisory path is not reachable."
